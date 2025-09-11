@@ -73,6 +73,10 @@ func Load() *Config {
 	}
 }
 
+type AuthConfig interface {
+	Load() *Config
+}
+
 // getEnv gets an environment variable with a fallback value
 func getEnv(key, fallback string) string {
 	if value := os.Getenv(key); value != "" {
